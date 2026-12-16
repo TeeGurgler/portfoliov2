@@ -2,10 +2,13 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { KineticText } from "@/components/ui/kinetic-text";
+import { useLanguage, UI_COPY } from "@/lib/i18n";
 
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const isInView = useInView(heroRef, { margin: "100px" });
+  const { lang, setLang } = useLanguage();
+  const t = UI_COPY[lang].hero;
 
   return (
     <section
@@ -23,6 +26,36 @@ export function Hero() {
             "linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 35%, rgba(255,255,255,0.85) 75%, #ffffff 100%)",
         }}
       />
+
+      {/* Language switcher in top-right */}
+      <div
+        className="absolute right-5 top-5 z-20 flex items-center rounded-full border border-black/10 bg-white/80 p-0.5 text-xs font-semibold backdrop-blur-sm shadow-xs"
+        role="group"
+        aria-label="Language"
+      >
+        <button
+          type="button"
+          onClick={() => setLang("en")}
+          className={`rounded-full px-2.5 py-1 transition-colors cursor-pointer ${
+            lang === "en"
+              ? "bg-neutral-900 text-white"
+              : "text-neutral-600 hover:text-neutral-900"
+          }`}
+        >
+          EN
+        </button>
+        <button
+          type="button"
+          onClick={() => setLang("de")}
+          className={`rounded-full px-2.5 py-1 transition-colors cursor-pointer ${
+            lang === "de"
+              ? "bg-neutral-900 text-white"
+              : "text-neutral-600 hover:text-neutral-900"
+          }`}
+        >
+          DE
+        </button>
+      </div>
 
       {/* Hero content container staying above fade overlay */}
       <div className="relative z-10 mx-auto max-w-5xl px-4 text-center">
@@ -77,8 +110,7 @@ export function Hero() {
             transition={{ delay: 0.5, duration: 0.6 }}
             className="mx-auto mb-8 max-w-3xl text-xl leading-relaxed text-muted-foreground md:text-2xl transform-gpu will-change-[transform,opacity]"
           >
-            I study Data Science at FHNW. Most of my time goes into machine
-            learning, 3D computer vision, and statistical modeling.
+            {t.bio}
           </motion.p>
 
           <motion.div
@@ -96,7 +128,7 @@ export function Hero() {
                   ?.scrollIntoView({ behavior: "smooth" });
               }}
             >
-              See Projects
+              {t.seeProjects}
             </Button>
             <Button
               size="lg"
@@ -106,7 +138,7 @@ export function Hero() {
                 window.open("https://github.com/TeeGurgler", "_blank")
               }
             >
-              GitHub
+              {t.github}
             </Button>
           </motion.div>
         </motion.div>

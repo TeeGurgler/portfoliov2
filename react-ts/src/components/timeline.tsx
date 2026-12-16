@@ -11,11 +11,15 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { TIMELINE_ITEMS } from "@/data/portfolio";
+import { getTimelineItems } from "@/data/portfolio";
+import { useLanguage, UI_COPY } from "@/lib/i18n";
 
 export function Timeline() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.15 });
+  const { lang } = useLanguage();
+  const t = UI_COPY[lang].timeline;
+  const timelineItems = getTimelineItems(lang);
 
   return (
     <section id="timeline" ref={ref} className="w-full px-4 py-20 md:py-28">
@@ -29,14 +33,13 @@ export function Timeline() {
         >
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border/60 bg-muted/60 px-3.5 py-1 text-xs font-medium text-muted-foreground shadow-xs">
             <Hammer className="h-3.5 w-3.5 text-primary" />
-            <span>Background</span>
+            <span>{t.badge}</span>
           </div>
           <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:text-5xl">
-            Experience &amp; Education
+            {t.title}
           </h2>
           <p className="mx-auto max-w-2xl text-base text-muted-foreground md:text-lg">
-            I started in business and legal operations before moving into data
-            science and software.
+            {t.subtitle}
           </p>
         </motion.div>
 
@@ -52,7 +55,7 @@ export function Timeline() {
           />
 
           <div className="space-y-12 md:space-y-16">
-            {TIMELINE_ITEMS.map((item, index) => {
+            {timelineItems.map((item, index) => {
               const isEven = index % 2 === 0;
               const Icon =
                 item.type === "education" ? GraduationCap : Briefcase;

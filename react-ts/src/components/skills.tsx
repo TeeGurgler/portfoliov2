@@ -1,13 +1,13 @@
 import { motion } from "framer-motion";
 import { Cpu, BrainCircuit, Layout, Boxes } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { SKILL_CATEGORIES } from "@/data/portfolio";
+import { getSkillCategories } from "@/data/portfolio";
+import { useLanguage, UI_COPY } from "@/lib/i18n";
 
 const CATEGORY_ICONS: Record<string, React.ReactNode> = {
-  "Data Science": <BrainCircuit className="h-4 w-4 text-white" />,
-  "Data Science & Vision": <BrainCircuit className="h-4 w-4 text-white" />,
-  "Web Development": <Layout className="h-4 w-4 text-white" />,
-  "Tools & Infrastructure": <Boxes className="h-4 w-4 text-white" />,
+  "data-science": <BrainCircuit className="h-4 w-4 text-white" />,
+  "web-dev": <Layout className="h-4 w-4 text-white" />,
+  tools: <Boxes className="h-4 w-4 text-white" />,
 };
 
 const SKILL_ICONS: Record<string, React.ReactNode> = {
@@ -167,6 +167,10 @@ const SKILL_ICONS: Record<string, React.ReactNode> = {
 };
 
 export function Skills() {
+  const { lang } = useLanguage();
+  const t = UI_COPY[lang].skills;
+  const skillCategories = getSkillCategories(lang);
+
   return (
     <section id="skills" className="w-full px-4 py-20 md:py-28">
       <div className="mx-auto max-w-6xl">
@@ -180,22 +184,21 @@ export function Skills() {
         >
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border/60 bg-muted/60 px-3.5 py-1 text-xs font-medium text-muted-foreground shadow-xs">
             <Cpu className="h-3.5 w-3.5 text-neutral-900" />
-            <span>Toolkit</span>
+            <span>{t.badge}</span>
           </div>
           <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:text-5xl">
-            Tools &amp; Languages
+            {t.title}
           </h2>
           <p className="mx-auto max-w-2xl text-base text-muted-foreground md:text-lg">
-            What I reach for when analyzing data, training models, and building
-            data tools.
+            {t.subtitle}
           </p>
         </motion.div>
 
         {/* 3 Columns Grid */}
         <div className="grid gap-6 md:grid-cols-3 lg:gap-8">
-          {SKILL_CATEGORIES.map((category, catIndex) => (
+          {skillCategories.map((category, catIndex) => (
             <motion.div
-              key={category.category}
+              key={category.id}
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
@@ -215,7 +218,7 @@ export function Skills() {
                 <div className="relative z-10">
                   <div className="mb-4 flex items-center gap-2.5">
                     <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-neutral-900 shadow-xs">
-                      {CATEGORY_ICONS[category.category] || (
+                      {CATEGORY_ICONS[category.id] || (
                         <Cpu className="h-4 w-4 text-white" />
                       )}
                     </div>

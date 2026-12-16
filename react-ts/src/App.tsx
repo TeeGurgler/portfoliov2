@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { MeshGradient } from "@paper-design/shaders-react";
 import { Particles } from "@/components/ui/particles";
 import { cn } from "@/lib/utils";
+import { LanguageProvider } from "@/lib/i18n";
 
 import { Navbar } from "./components/navbar";
 import { Hero } from "./components/hero";
@@ -48,7 +49,8 @@ export function BackgroundShader() {
 
 export function App() {
   return (
-    <div className="relative min-h-screen w-full text-foreground">
+    <LanguageProvider>
+      <div className="relative min-h-screen w-full text-foreground">
       {/* Floating Pill Navbar */}
       <Navbar />
 
@@ -81,6 +83,7 @@ export function App() {
         </div>
       </div>
     </div>
+    </LanguageProvider>
   );
 }
 

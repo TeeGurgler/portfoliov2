@@ -1,12 +1,13 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import { Home, Hammer, Cpu, History, Mail } from "lucide-react";
+import { useLanguage, UI_COPY } from "@/lib/i18n";
 
 const NAV_ITEMS = [
-  { label: "Projects", href: "#projects", icon: Hammer },
-  { label: "Skills", href: "#skills", icon: Cpu },
-  { label: "Timeline", href: "#timeline", icon: History },
-  { label: "Contact", href: "#contact", icon: Mail },
+  { key: "projects" as const, href: "#projects", icon: Hammer },
+  { key: "skills" as const, href: "#skills", icon: Cpu },
+  { key: "timeline" as const, href: "#timeline", icon: History },
+  { key: "contact" as const, href: "#contact", icon: Mail },
 ];
 
 function GitHubIcon({ className }: { className?: string }) {
@@ -30,6 +31,8 @@ export function Navbar() {
   const { scrollY } = useScroll();
   const [visible, setVisible] = useState(false);
   const isVisibleRef = useRef(false);
+  const { lang, setLang } = useLanguage();
+  const t = UI_COPY[lang].nav;
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     // Only update state when threshold boundary is crossed
@@ -57,7 +60,7 @@ export function Navbar() {
             aria-label="Home"
           >
             <Home className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Home</span>
+            <span className="hidden sm:inline">{t.home}</span>
           </a>
 
           {/* Left separator line */}
@@ -69,12 +72,12 @@ export function Navbar() {
               const Icon = item.icon;
               return (
                 <a
-                  key={item.label}
+                  key={item.key}
                   href={item.href}
                   className="flex items-center gap-1 sm:gap-1.5 rounded-full px-2 sm:px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 >
                   <Icon className="h-3.5 w-3.5" />
-                  <span>{item.label}</span>
+                  <span>{t[item.key]}</span>
                 </a>
               );
             })}
@@ -82,6 +85,36 @@ export function Navbar() {
 
           {/* Right separator line */}
           <div className="h-4 w-[1px] bg-border mx-1" />
+
+          {/* Language toggle */}
+          <div
+            className="flex items-center rounded-full border border-border/70 bg-muted/60 p-0.5 text-[11px] font-semibold"
+            role="group"
+            aria-label="Language"
+          >
+            <button
+              type="button"
+              onClick={() => setLang("en")}
+              className={`rounded-full px-2 py-0.5 transition-colors cursor-pointer ${
+                lang === "en"
+                  ? "bg-foreground text-background"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang("de")}
+              className={`rounded-full px-2 py-0.5 transition-colors cursor-pointer ${
+                lang === "de"
+                  ? "bg-foreground text-background"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              DE
+            </button>
+          </div>
 
           {/* GitHub profile link */}
           <a

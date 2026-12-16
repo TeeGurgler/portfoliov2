@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Mail, FileDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { useLanguage, UI_COPY } from "@/lib/i18n";
 
 function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -23,6 +24,9 @@ function GitHubIcon({ className }: { className?: string }) {
 }
 
 export function Footer() {
+  const { lang } = useLanguage();
+  const t = UI_COPY[lang].footer;
+
   return (
     <footer id="contact" className="w-full px-4 py-20 md:py-28">
       <motion.div
@@ -44,18 +48,17 @@ export function Footer() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
-              <span>Open to projects and Data Science roles</span>
+              <span>{t.status}</span>
             </div>
 
             {/* Headline */}
             <h2 className="mb-4 text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl lg:text-5xl">
-              Want to work together?
+              {t.headline}
             </h2>
 
             {/* Subtitle */}
             <p className="mx-auto mb-10 max-w-2xl text-sm leading-relaxed text-neutral-600 md:text-base">
-              If you have a project, a role, or just want to chat about data
-              science, send me an email or check out my GitHub.
+              {t.subtitle}
             </p>
 
             {/* Action Buttons */}
@@ -68,7 +71,7 @@ export function Footer() {
                 }}
               >
                 <Mail className="h-4 w-4" />
-                <span>Email me</span>
+                <span>{t.emailMe}</span>
               </Button>
 
               <Button
@@ -78,13 +81,13 @@ export function Footer() {
                 asChild
               >
                 <a
-                  href="/Andres_Jauch_CV.pdf"
-                  download="Andres_Jauch_CV.pdf"
+                  href={lang === "de" ? "/Andres_Jauch_CV_DE.pdf" : "/Andres_Jauch_CV.pdf"}
+                  download={lang === "de" ? "Andres_Jauch_CV_DE.pdf" : "Andres_Jauch_CV.pdf"}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <FileDown className="h-4 w-4" />
-                  <span>Download CV</span>
+                  <span>{t.downloadCv}</span>
                 </a>
               </Button>
 
@@ -101,11 +104,9 @@ export function Footer() {
 
             {/* Divider */}
             <div className="border-t border-neutral-100 pt-8">
+              <p className="text-xs text-neutral-500">{t.builtWith}</p>
               <p className="text-xs text-neutral-500">
-                Built with React, TypeScript, and Tailwind CSS.
-              </p>
-              <p className="text-xs text-neutral-500">
-                Dornach, Switzerland · © {new Date().getFullYear()} Andrés Jauch
+                {t.location} · © {new Date().getFullYear()} Andrés Jauch
               </p>
             </div>
           </div>

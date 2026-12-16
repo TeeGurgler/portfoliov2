@@ -11,30 +11,22 @@ import {
   Code2,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { PROJECTS } from "@/data/portfolio";
+import { getProjects } from "@/data/portfolio";
+import { useLanguage, UI_COPY } from "@/lib/i18n";
 
 const PROJECT_ICONS: Record<string, React.ReactNode> = {
-  "Brain Health Predictive Modeling": (
-    <BrainCircuit className="h-5 w-5 text-white" />
-  ),
-  "Rhine Swimability Monte Carlo Simulation": (
-    <Waves className="h-5 w-5 text-white" />
-  ),
-  "Tennis 3D Tracking & Analysis": (
-    <Crosshair className="h-5 w-5 text-white" />
-  ),
-  "Container Route Tracking": (
-    <Ship className="h-5 w-5 text-white" />
-  ),
-  "Power Grid Signal Analysis & Reconstruction": (
-    <Zap className="h-5 w-5 text-white" />
-  ),
-  "My Portfolio": (
-    <Code2 className="h-5 w-5 text-white" />
-  ),
+  "brain-health": <BrainCircuit className="h-5 w-5 text-white" />,
+  "rhine-swim": <Waves className="h-5 w-5 text-white" />,
+  "tennis-3d": <Crosshair className="h-5 w-5 text-white" />,
+  "container-route": <Ship className="h-5 w-5 text-white" />,
+  "power-grid": <Zap className="h-5 w-5 text-white" />,
+  portfolio: <Code2 className="h-5 w-5 text-white" />,
 };
 
 export function Services() {
+  const { lang } = useLanguage();
+  const t = UI_COPY[lang].projects;
+  const projects = getProjects(lang);
   return (
     <section id="projects" className="w-full px-4 py-20 md:py-28">
       <div className="mx-auto max-w-6xl">
@@ -48,22 +40,21 @@ export function Services() {
         >
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border/60 bg-muted/60 px-3.5 py-1 text-xs font-medium text-muted-foreground shadow-xs">
             <Hammer className="h-3.5 w-3.5 text-neutral-900" />
-            <span>Selected Work</span>
+            <span>{t.badge}</span>
           </div>
           <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:text-5xl">
-            Projects
+            {t.title}
           </h2>
           <p className="mx-auto max-w-2xl text-base text-muted-foreground md:text-lg">
-            A few things I&apos;ve built, from ML models and 3D tracking
-            pipelines to signal analysis.
+            {t.subtitle}
           </p>
         </motion.div>
 
         {/* Projects 2x2 Grid */}
         <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
-          {PROJECTS.map((project, index) => (
+          {projects.map((project, index) => (
             <motion.div
-              key={project.title}
+              key={project.id}
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
@@ -83,7 +74,7 @@ export function Services() {
                 <div className="relative z-10">
                   <div className="mb-5 flex items-center">
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-neutral-900 shadow-md transition-transform duration-300 group-hover:scale-105">
-                      {PROJECT_ICONS[project.title] || (
+                      {PROJECT_ICONS[project.id] || (
                         <FolderGit2 className="h-5 w-5 text-white" />
                       )}
                     </div>
@@ -106,7 +97,7 @@ export function Services() {
                     rel="noopener noreferrer"
                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-neutral-900 bg-neutral-900 py-2.5 text-xs font-semibold uppercase tracking-wider text-white shadow-xs transition-all duration-200 hover:bg-neutral-800 hover:shadow-md"
                   >
-                    <span>View on GitHub</span>
+                    <span>{t.viewOnGithub}</span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 </div>
