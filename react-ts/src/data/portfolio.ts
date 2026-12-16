@@ -31,7 +31,7 @@ export const PROJECTS: Project[] = [
   {
     title: "Brain Health Predictive Modeling",
     description:
-      "Collaborative biomedical machine learning challenge analyzing neurological health metrics. Implemented and validated Random Forest classification pipelines to predict clinical outcomes from health indicator datasets.",
+      "A team ML challenge using neurological health data. I built and validated Random Forest pipelines to predict clinical outcomes from patient health indicators.",
     tags: [
       "Machine Learning",
       "Random Forest",
@@ -46,7 +46,7 @@ export const PROJECTS: Project[] = [
   {
     title: "Rhine Swimability Monte Carlo Simulation",
     description:
-      "Probabilistic data model to determine swimable summer days in the Basel Rhine based on 23 years of sensor data. Implements bivariate normal distributions via Cholesky decomposition, MLE parameter estimation, and a Monte Carlo engine with 10,000 runs.",
+      "A model that estimates how many summer days the Rhine in Basel is swimmable, based on 23 years of sensor data. It uses Cholesky decomposition for bivariate normal distributions, MLE for parameter fitting, and 10,000 Monte Carlo runs.",
     tags: [
       "Python",
       "Monte Carlo",
@@ -61,7 +61,7 @@ export const PROJECTS: Project[] = [
   {
     title: "Tennis 3D Tracking & Analysis",
     description:
-      "Advanced computer vision pipeline for real-time 3D ball & player tracking using stereo vision. Computes trajectory curves, court bounces, and velocity metrics with interactive visualization dashboards.",
+      "Real-time 3D ball and player tracking from stereo camera footage. It calculates trajectories, court bounces, and shot speeds, and displays them in a Streamlit dashboard.",
     tags: [
       "Python",
       "Computer Vision",
@@ -75,7 +75,7 @@ export const PROJECTS: Project[] = [
   {
     title: "Container Route Tracking",
     description:
-      "Simple fleet analytics tool processing shipping logistics data. Visualizes container routes and plots monitored environmental conditions on interactive maps with geospatial overlays.",
+      "A shipping analytics tool that maps container routes and plots temperature and environmental sensor readings along the way.",
     tags: ["Python", "Pandas", "Matplotlib", "Geospatial"],
     githubUrl: "https://github.com/NotSchebs/Cde1-1Da_Challenge_FHNW",
     featured: false,
@@ -83,7 +83,7 @@ export const PROJECTS: Project[] = [
   {
     title: "Power Grid Signal Analysis & Reconstruction",
     description:
-      "Signal processing pipeline analyzing Swiss national electricity consumption: evaluating peak demand aliasing via the Nyquist theorem, periodicity via correlation, and peak recovery using deconvolution.",
+      "An analysis of Swiss national electricity consumption. I checked for peak-demand aliasing using the Nyquist theorem, looked for periodicity with correlation, and recovered lost peaks via deconvolution.",
     tags: ["Python", "Signal Processing", "SciPy", "NumPy", "Time Series"],
     githubUrl: "https://github.com/TeeGurgler/gbsv-MC1",
     featured: true,
@@ -91,7 +91,7 @@ export const PROJECTS: Project[] = [
   {
     title: "My Portfolio",
     description:
-      "Web-App with shaders, animated overlays and interactive components. Built with React, TypeScript, Tailwind CSS, and Vite for fast development and optimized production builds.",
+      "This site is built with React, TypeScript, and Tailwind CSS, with custom WebGL shaders and particle effects.",
     tags: ["React", "TypeScript", "Tailwind CSS"],
     githubUrl: "https://github.com/TeeGurgler/portfoliov2",
     featured: true,
@@ -102,7 +102,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     category: "Data Science",
     description:
-      "Machine learning, statistical computing, and spatial computer vision.",
+      "Machine learning, statistics, and 3D computer vision.",
     skills: [
       {
         name: "Python",
@@ -137,9 +137,9 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     ],
   },
   {
-    category: "Web & Architecture",
+    category: "Web Development",
     description:
-      "Modern client-side frameworks, typed systems, and robust API design.",
+      "Frontend interfaces, typed JavaScript, and backend APIs.",
     skills: [
       {
         name: "React",
@@ -171,7 +171,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     category: "Tools & Infrastructure",
     description:
-      "Containerization, version control, scientific environments, and tooling.",
+      "Containers, version control, notebooks, and the command line.",
     skills: [
       {
         name: "Docker",
@@ -205,10 +205,10 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     institution: "FHNW University of Applied Sciences",
     location: "Brugg-Windisch, CH",
     description:
-      "Hands-on studies focusing on statistical modeling, machine learning, and end-to-end data pipelines.",
+      "Studying statistical modeling, machine learning, and how to take data projects from raw data to working software.",
     highlights: [
-      "Built practical projects in 3D computer vision, stereo tracking, and Monte Carlo simulations",
-      "Core coursework in linear algebra, predictive modeling, and software engineering",
+      "Built projects in 3D computer vision, stereo tracking, and Monte Carlo simulation",
+      "Coursework in linear algebra, predictive modeling, and software engineering",
     ],
     type: "education",
   },
@@ -218,10 +218,10 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     institution: "Advokatur & Rechtsberatung TRIAS AG",
     location: "Basel, CH",
     description:
-      "Supported case management, automated routine office workflows, and maintained internal digital document databases.",
+      "Helped manage cases, automated repetitive office tasks, and kept internal document databases organized.",
     highlights: [
-      "Migrated and structured physical case files into searchable digital records",
-      "Coordinated daily client correspondence and legal document prep under strict deadlines",
+      "Turned stacks of paper case files into searchable digital records",
+      "Handled daily client correspondence and prepared legal documents on tight deadlines",
     ],
     type: "experience",
   },
@@ -231,10 +231,10 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     institution: "Wirtschaftsschule",
     location: "Basel, CH",
     description:
-      "Dual education combining commercial practice with advanced coursework in business, accounting, and law.",
+      "Combined a commercial apprenticeship with coursework in business, accounting, and law.",
     highlights: [
-      "Strong foundation in financial accounting, business processes, contracts and law",
-      "Earned Swiss Federal VET Diploma (EFZ) alongside the academic baccalaureate (BM)",
+      "Learned financial accounting, business operations, contracts, and Swiss law",
+      "Graduated with both the Swiss Federal VET Diploma (EFZ) and the Federal Vocational Baccalaureate (BM)",
     ],
     type: "education",
   },

@@ -29,14 +29,14 @@ export function Timeline() {
         >
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border/60 bg-muted/60 px-3.5 py-1 text-xs font-medium text-muted-foreground shadow-xs">
             <Hammer className="h-3.5 w-3.5 text-primary" />
-            <span>Academic & Professional Path</span>
+            <span>Background</span>
           </div>
           <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:text-5xl">
-            Experience & Education
+            Experience &amp; Education
           </h2>
           <p className="mx-auto max-w-2xl text-base text-muted-foreground md:text-lg">
-            A unique profile bridging rigorous Data Science engineering with
-            commercial economics and structured legal operations.
+            I started in business and legal operations before moving into data
+            science and software.
           </p>
         </motion.div>
 

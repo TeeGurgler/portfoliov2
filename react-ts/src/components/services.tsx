@@ -10,7 +10,6 @@ import {
   Zap,
   Code2,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { PROJECTS } from "@/data/portfolio";
 
@@ -49,14 +48,14 @@ export function Services() {
         >
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border/60 bg-muted/60 px-3.5 py-1 text-xs font-medium text-muted-foreground shadow-xs">
             <Hammer className="h-3.5 w-3.5 text-neutral-900" />
-            <span>Featured Technical Work</span>
+            <span>Selected Work</span>
           </div>
           <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:text-5xl">
-            Projects & Solutions
+            Projects
           </h2>
           <p className="mx-auto max-w-2xl text-base text-muted-foreground md:text-lg">
-            A selection of machine learning architectures, spatial computer
-            vision algorithms, and full-stack software systems.
+            A few things I&apos;ve built, from ML models and 3D tracking
+            pipelines to signal analysis.
           </p>
         </motion.div>
 
@@ -100,19 +99,6 @@ export function Services() {
                 </div>
 
                 <div className="relative z-10">
-                  {/* Tech stack tags */}
-                  <div className="mb-6 flex flex-wrap gap-1.5 border-t border-neutral-100 pt-4">
-                    {project.tags.map((tag) => (
-                      <Badge
-                        key={tag}
-                        variant="secondary"
-                        className="rounded-md border border-neutral-200/60 bg-neutral-100/80 px-2.5 py-0.5 text-[0.7rem] font-medium text-neutral-700 transition-colors group-hover:border-neutral-300 group-hover:bg-neutral-100"
-                      >
-                        {tag}
-                      </Badge>
-                    ))}
-                  </div>
-
                   {/* GitHub Action link */}
                   <a
                     href={project.githubUrl}
@@ -120,7 +106,7 @@ export function Services() {
                     rel="noopener noreferrer"
                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-neutral-900 bg-neutral-900 py-2.5 text-xs font-semibold uppercase tracking-wider text-white shadow-xs transition-all duration-200 hover:bg-neutral-800 hover:shadow-md"
                   >
-                    <span>View Repository</span>
+                    <span>View on GitHub</span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 </div>

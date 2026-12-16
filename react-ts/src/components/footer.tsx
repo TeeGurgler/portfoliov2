@@ -44,19 +44,18 @@ export function Footer() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
-              <span>Available for Projects & Data Science Roles</span>
+              <span>Open to projects and Data Science roles</span>
             </div>
 
             {/* Headline */}
             <h2 className="mb-4 text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl lg:text-5xl">
-              Let's build data-driven solutions together.
+              Want to work together?
             </h2>
 
             {/* Subtitle */}
             <p className="mx-auto mb-10 max-w-2xl text-sm leading-relaxed text-neutral-600 md:text-base">
-              Interested in working together or discussing a project?
-              <br />
-              Reach out directly by email or explore my work on GitHub.
+              If you have a project, a role, or just want to chat about data
+              science, send me an email or check out my GitHub.
             </p>
 
             {/* Action Buttons */}
@@ -69,7 +68,7 @@ export function Footer() {
                 }}
               >
                 <Mail className="h-4 w-4" />
-                <span>Get in Touch</span>
+                <span>Email me</span>
               </Button>
 
               <Button
@@ -85,7 +84,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                 >
                   <FileDown className="h-4 w-4" />
-                  <span>Download CV (PDF)</span>
+                  <span>Download CV</span>
                 </a>
               </Button>
 
@@ -103,12 +102,10 @@ export function Footer() {
             {/* Divider */}
             <div className="border-t border-neutral-100 pt-8">
               <p className="text-xs text-neutral-500">
-                Designed & Built with React, TypeScript & Tailwind CSS & Lots of
-                ❤️
+                Built with React, TypeScript, and Tailwind CSS.
               </p>
               <p className="text-xs text-neutral-500">
-                Based in Dornach, Switzerland. © {new Date().getFullYear()}{" "}
-                Andrés Jauch
+                Dornach, Switzerland · © {new Date().getFullYear()} Andrés Jauch
               </p>
             </div>
           </div>

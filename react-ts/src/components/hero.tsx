@@ -77,8 +77,8 @@ export function Hero() {
             transition={{ delay: 0.5, duration: 0.6 }}
             className="mx-auto mb-8 max-w-3xl text-xl leading-relaxed text-muted-foreground md:text-2xl transform-gpu will-change-[transform,opacity]"
           >
-            BSc Data Science student at FHNW specializing in machine learning,
-            3D computer vision, statistical modeling, and modern web architectures.
+            I study Data Science at FHNW. Most of my time goes into machine
+            learning, 3D computer vision, and statistical modeling.
           </motion.p>
 
           <motion.div
@@ -96,7 +96,7 @@ export function Hero() {
                   ?.scrollIntoView({ behavior: "smooth" });
               }}
             >
-              View Projects
+              See Projects
             </Button>
             <Button
               size="lg"
@@ -106,7 +106,7 @@ export function Hero() {
                 window.open("https://github.com/TeeGurgler", "_blank")
               }
             >
-              GitHub Profile
+              GitHub
             </Button>
           </motion.div>
         </motion.div>

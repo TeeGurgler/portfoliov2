@@ -6,7 +6,7 @@ import { SKILL_CATEGORIES } from "@/data/portfolio";
 const CATEGORY_ICONS: Record<string, React.ReactNode> = {
   "Data Science": <BrainCircuit className="h-4 w-4 text-white" />,
   "Data Science & Vision": <BrainCircuit className="h-4 w-4 text-white" />,
-  "Web & Architecture": <Layout className="h-4 w-4 text-white" />,
+  "Web Development": <Layout className="h-4 w-4 text-white" />,
   "Tools & Infrastructure": <Boxes className="h-4 w-4 text-white" />,
 };
 
@@ -180,14 +180,14 @@ export function Skills() {
         >
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border/60 bg-muted/60 px-3.5 py-1 text-xs font-medium text-muted-foreground shadow-xs">
             <Cpu className="h-3.5 w-3.5 text-neutral-900" />
-            <span>Technical Stack & Methodologies</span>
+            <span>Toolkit</span>
           </div>
           <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:text-5xl">
-            Skills & Technologies
+            Tools &amp; Languages
           </h2>
           <p className="mx-auto max-w-2xl text-base text-muted-foreground md:text-lg">
-            Versatile toolkit spanning applied data science, modern frontend &
-            backend architectures, and production infrastructure.
+            What I reach for when analyzing data, training models, and building
+            data tools.
           </p>
         </motion.div>
 
